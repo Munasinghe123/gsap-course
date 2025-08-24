@@ -5,29 +5,31 @@ import gsap from 'gsap'
 function HeroSection() {
 
     useGSAP(() => {
-        const titleSplit = SplitText.create(".hero-title", {
+        const titleSplit = SplitText.create(".hero-title", { //spilt the text from char to char 
             type: "chars",
         })
-        const tl = gsap.timeline({
+        const tl = gsap.timeline({  //animation foe everything stars after a dely of 1 sec
             delay: 1,
         })
 
-        tl.to(".hero-content", {
+        tl.to(".hero-content", {  //animation for the total hero content  
             opacity: 1,
             y: 0,
             ease: "power1.inOut"
-        }).to(".hero-text-scroll", {
+
+        }).to(".hero-text-scroll", {    //animation for the Protien + Caffine
             duration: 1,
             clipPath: "polygon(0% 0%,100% 0%,100% 100%,0% 100%)",
             ease: "circ.out"
-        }, "-=0.5")
-            .from(titleSplit.chars, {
-                yPercent: 200,
-                stagger: 0.02,
-                ease: "power2.out"
-            }, "-=0.5")
 
-        const heroTl = gsap.timeline({
+        }, "-=0.5") //start id 0.5 secs before the last animation stops
+        .from(titleSplit.chars, {  // //animation for the heading Freaking delicious
+                    yPercent: 200,
+                    stagger: 0.02,
+                    ease: "power2.out"
+                }, "-=0.5")
+
+        const heroTl = gsap.timeline({  //create the time line
             scrollTrigger: {
                 trigger: ".hero-container",
                 start: "1% top",
@@ -36,7 +38,7 @@ function HeroSection() {
                 markers: true
             }
         })
-        heroTl.to(".hero-container", {
+        heroTl.to(".hero-container", {  //add the animations
             rotate: 7,
             scale: 0.9,
             yPercent: 30,
